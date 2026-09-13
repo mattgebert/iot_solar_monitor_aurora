@@ -1,0 +1,3 @@
+[submodule "lib/libabbaurora"]
+	path = lib/libabbaurora
+	url = https://github.com/mattgebert/libabbaurora
