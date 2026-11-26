@@ -25,3 +25,4 @@ Desktop.ini
 
 # Doxygen Generated Files
 docs/*
+compile_commands.json

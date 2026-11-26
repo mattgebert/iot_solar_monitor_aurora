@@ -17,7 +17,7 @@ repos:
     hooks:
       - id: clang-tidy
         name: clang-tidy
-        entry: clang-tidy
+        entry: clang-tidy -p .
         language: system
         pass_filenames: true
         types_or: [c++, c]
