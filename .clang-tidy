@@ -1,0 +1,10 @@
+Checks: >
+  bugprone-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  portability-*,
+  clang-analyzer-*
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*'
