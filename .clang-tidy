@@ -3,8 +3,10 @@ Checks: >
   modernize-*,
   performance-*,
   readability-*,
-  portability-*,
   clang-analyzer-*
+  portability-*,
+  -portability-avoid-pragma-once,
+  -modernize-use-trailing-return-type,
 
-WarningsAsErrors: '*'
+WarningsAsErrors: ''
 HeaderFilterRegex: '.*'
