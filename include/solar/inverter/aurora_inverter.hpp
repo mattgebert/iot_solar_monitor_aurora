@@ -1,8 +1,7 @@
 #pragma once
 
-#include "solar/models/cumulative.hpp"
+#include "solar/config/inverter_config.hpp"
 #include "solar/models/inverter_state.hpp"
-#include "solar/models/measurements.hpp"
 
 namespace solar::inverter {
 
@@ -12,9 +11,11 @@ namespace solar::inverter {
 class AuroraInverter {
   private:
     bool connected_ = false;
+    config::InverterConfig config_;
 
   public:
-    AuroraInverter() = default;
+    explicit AuroraInverter(const config::InverterConfig &config);
+
     ~AuroraInverter() = default;
     /**
      * @brief Connect to the inverter over RS-485.
@@ -54,7 +55,7 @@ class AuroraInverter {
      * @brief Read a state snapshot from the inverter.
      *
      * Queries the inverter over RS-485 and populates all fields
-     * of the supplied measurement structure.
+     * of the supplied state structure.
      *
      * @param[out] state State result.
      *
