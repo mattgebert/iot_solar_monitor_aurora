@@ -11,8 +11,8 @@ namespace solar::models {
  * @brief Complete inverter state snapshot.
  */
 struct InverterState {
-  InverterMeasurement measurement;
-  CumulativeTotals energy;
+    InverterMeasurement measurement;
+    CumulativeTotals energy;
 };
 
 } // namespace solar::models
