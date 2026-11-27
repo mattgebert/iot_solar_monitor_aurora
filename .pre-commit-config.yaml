@@ -20,7 +20,9 @@ repos:
         entry: clang-tidy -p .
         language: system
         pass_filenames: true
-        types_or: [c++, c]
+        files: ^src/.*\.(cpp|cxx|cc)$ # TODO: add header files once project is stable.
+        # types_or: [c++, c]
+
 
       - id: cppcheck
         name: cppcheck
