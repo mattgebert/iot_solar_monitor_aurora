@@ -1,5 +1,3 @@
-// include/solar/models/inverter_state.hpp
-
 #pragma once
 
 #include "solar/models/cumulative.hpp"
@@ -12,7 +10,7 @@ namespace solar::models {
  */
 struct InverterState {
     InverterMeasurement measurement;
-    CumulativeTotals energy;
+    CumulativeTotals cumulation;
 };
 
 } // namespace solar::models
