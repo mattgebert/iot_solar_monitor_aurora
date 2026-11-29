@@ -3,7 +3,7 @@ Checks: >
   modernize-*,
   performance-*,
   readability-*,
-  clang-analyzer-*
+  clang-analyzer-*,
   portability-*,
   -portability-avoid-pragma-once,
   -modernize-use-trailing-return-type,
