@@ -15,18 +15,35 @@ repos:
     hooks:
       - id: clang-format
         types_or: [c++, c] # Optional: prevents clang-format from formatting JSON/JS/Protobuf files
-        args: ["--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never}"]
+        args: [--style=file]
 
   - repo: local
     hooks:
-      - id: clang-tidy
-        name: clang-tidy
-        entry: clang-tidy -p .
-        language: system
-        pass_filenames: true
-        files: ^src/.*\.(cpp|cxx|cc)$ # TODO: add header files once project is stable.
-        # types_or: [c++, c]
+      # # Windows-compatible, portable source only.
+      # - id: clang-tidy-portable
+      #   name: clang-tidy portable
+      #   entry: clang-tidy -p build
+      #   language: system
+      #   pass_filenames: true
+      #   files: ^tools/.*\.(cpp|cc|cxx)$
 
+      # # Linux-specific code. Run in Linux CI or manually under Linux.
+      # - id: clang-tidy-linux
+      #   name: clang-tidy Linux
+      #   entry: clang-tidy -p build
+      #   language: system
+      #   pass_filenames: true
+      #   files: ^src/.*\.(cpp|cc|cxx)$
+      #   stages: [manual]
+
+      # Would not work on Windows due to the way clang-tidy is installed, lacking linux headers.
+      # - id: clang-tidy
+      #   name: clang-tidy
+      #   entry: clang-tidy -p .
+      #   language: system
+      #   pass_filenames: true
+      #   files: ^src/.*\.(cpp|cxx|cc)$ # TODO: add header files once project is stable.
+      #   # types_or: [c++, c]
 
       - id: cppcheck
         name: cppcheck
