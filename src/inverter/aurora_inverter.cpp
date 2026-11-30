@@ -18,20 +18,31 @@ using namespace solar::config;
 bool AuroraInverter::
     connect( // NOLINT(readability-convert-member-functions-to-static)
         std::string serial_device = "") {
-    // Use the Rock4Config to get the serial device path if not provided.
-    if (serial_device.empty()) {
-        serial_device = config::Rock4Config().serial_device;
+
+    if (connected_) {
+        std::cout << "Already connected to inverter." << std::endl;
+        return true;
+    } else {
+        // Use the Rock4Config to get the serial device path if not provided.
+        if (serial_device.empty()) {
+            serial_device = config::Rock4Config().serial_device;
+        }
+        if (!inverter_->Setup(serial_device)) {
+            std::cout << inverter_->GetErrorMessage() << std::endl;
+            return false;
+        }
+        connected_ = true;
+        return true;
     }
-    if (!inverter_->Setup(serial_device)) {
-        std::cout << inverter_->GetErrorMessage() << std::endl;
-        return false;
-    }
-    return true;
 }
 
 bool AuroraInverter::
     ActionElseErrorMsg( // NOLINT(readability-convert-member-functions-to-static)
         bool action_result) {
+    if (!connected_) {
+        std::cout << "Not connected to inverter." << std::endl;
+        return false;
+    }
     if (!action_result) {
         std::cout << inverter_->GetErrorMessage() << std::endl;
     }
@@ -40,6 +51,10 @@ bool AuroraInverter::
 
 bool AuroraInverter::readCumulativeTotals(
     models::CumulativeTotals &cumulative) {
+    if (!connected_) {
+        std::cout << "Not connected to inverter." << std::endl;
+        return false;
+    }
     bool success = true;
     success = success &&
               ActionElseErrorMsg(inverter_->ReadCumulatedEnergy(
@@ -65,6 +80,10 @@ bool AuroraInverter::readCumulativeTotals(
 }
 
 bool AuroraInverter::readMeasurement(models::InverterMeasurement &measurement) {
+    if (!connected_) {
+        std::cout << "Not connected to inverter." << std::endl;
+        return false;
+    }
     bool success = true;
     success =
         success && ActionElseErrorMsg(inverter_->ReadDspValue(
@@ -106,6 +125,10 @@ bool AuroraInverter::readMeasurement(models::InverterMeasurement &measurement) {
 }
 
 bool AuroraInverter::readState(models::InverterState &state) {
+    if (!connected_) {
+        std::cout << "Not connected to inverter." << std::endl;
+        return false;
+    }
     bool success = true;
     // Perform readMeasurement and readCumulativeTotals to populate the state
     // structure.
@@ -115,6 +138,10 @@ bool AuroraInverter::readState(models::InverterState &state) {
 }
 
 bool AuroraInverter::readDeviceInfo(Device &device) {
+    if (!connected_) {
+        std::cout << "Not connected to inverter." << std::endl;
+        return false;
+    }
     bool success = true;
     success =
         success && ActionElseErrorMsg(inverter_->ReadTimeDate(device.date));

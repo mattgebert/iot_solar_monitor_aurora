@@ -110,6 +110,17 @@ class AuroraInverter {
      * @retval false Communication or protocol error.
      */
     bool readDeviceInfo(Device &device);
+
+    /**
+     * @brief Check if the inverter is connected.
+     *
+     * @retval true Inverter is connected.
+     * @retval false Inverter is not connected.
+     */
+    [[nodiscard]]
+    bool isConnected() const noexcept {
+        return connected_;
+    }
 };
 
 } // namespace solar::inverter
