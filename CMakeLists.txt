@@ -31,6 +31,10 @@ file(GLOB_RECURSE PROJECT_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 )
 
+# Remove executable source files from the list of sources to avoid multiple/conflicting definitions
+list(FILTER PROJECT_SOURCES EXCLUDE REGEX ".*/main.*\\.cpp$")
+
+
 
 ##########################
 ## Rock4CP
