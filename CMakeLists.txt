@@ -25,9 +25,20 @@ target_include_directories(libabbaurora PUBLIC
 )
 
 ##########################
+## iot_solar_monitor_aurora
+##########################
+file(GLOB_RECURSE PROJECT_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+)
+
+
+##########################
 ## Rock4CP
 ##########################
-add_executable(iot_solar_monitor_aurora_rock4cp src/main_rock4cp.cpp)
+add_executable(
+    iot_solar_monitor_aurora_rock4cp src/main_rock4cp.cpp
+    ${PROJECT_SOURCES}
+)
 
 target_include_directories(
     iot_solar_monitor_aurora_rock4cp PRIVATE

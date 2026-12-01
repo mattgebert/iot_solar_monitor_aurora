@@ -17,3 +17,14 @@ The hooks are
 To build `compile_commands.json` for `clang-tidy`, run
 
     platformio run -t compiledb
+
+### Build
+
+After cloning the repository, clone/initiate libabbaurora submodule.
+
+    git submodule update --init --recursive
+
+Using cmake:
+
+    cmake -S . -B build # configure and generate
+    cmake --build build # compile
