@@ -1,4 +1,4 @@
-#include <string>
+#include <cstdint>
 
 namespace solar::config {
 
