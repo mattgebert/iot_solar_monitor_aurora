@@ -17,7 +17,7 @@ using namespace solar::config;
 
 bool AuroraInverter::
     connect( // NOLINT(readability-convert-member-functions-to-static)
-        std::string serial_device = "") {
+        std::string serial_device) {
 
     if (connected_) {
         std::cout << "Already connected to inverter." << std::endl;
