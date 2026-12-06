@@ -11,7 +11,7 @@ namespace solar::config {
  * This is required for RS-485 communication with the inverter.
  */
 struct Rock4Config {
-    std::string serial_device = "/dev/ttyS4";
+    std::string serial_device = "/dev/ttyS2";
 };
 
 } // namespace solar::config
