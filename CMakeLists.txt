@@ -11,6 +11,12 @@ project(iot_solar_monitor_aurora LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Automatically generate compile_commands.json
 
+###########################
+## Dependencies
+###########################
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GPIOD REQUIRED libgpiod)
+
 ##########################
 ## libabbaurora
 ##########################
@@ -20,8 +26,15 @@ file(GLOB_RECURSE ABBAURORA_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/lib/libabbaurora/src/*.cpp"
 )
 add_library(libabbaurora STATIC ${ABBAURORA_SOURCES})
-target_include_directories(libabbaurora PUBLIC
+target_include_directories(
+    libabbaurora PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/lib/libabbaurora/include"
+    ${GPIOD_INCLUDE_DIRS}
+)
+
+target_link_libraries(
+    libabbaurora PUBLIC
+    ${GPIOD_LIBRARIES}
 )
 
 ##########################
